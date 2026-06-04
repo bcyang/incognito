@@ -1,0 +1,44 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Broker {
+  id               String           @id @default(uuid())
+  name             String           @unique
+  domain           String           @unique
+  strategy         String           // WEB_FORM, EMAIL_REQUEST, MANUAL
+  optOutUrl        String?
+  privacyEmail     String?
+  difficulty       Int?             // 1-5
+  ScanResult       ScanResult[]
+  TimelineAction   TimelineAction[]
+}
+
+model ScanResult {
+  id               String           @id @default(uuid())
+  timestamp        DateTime         @default(now())
+  brokerId         String
+  broker           Broker           @relation(fields: [brokerId], references: [id])
+  foundData        String           // JSON string of data found
+  sourceUrl        String
+  status           String           // DISCOVERED, PENDING_REMOVAL, REMOVED
+}
+
+model TimelineAction {
+  id               String           @id @default(uuid())
+  timestamp        DateTime         @default(now())
+  brokerId         String
+  broker           Broker           @relation(fields: [brokerId], references: [id])
+  actionType       String           // SCAN, EMAIL_SENT, FORM_SUBMITTED, VERIFIED_REMOVAL
+  status           String           // SUCCESS, FAILURE, PENDING
+  details          String?          // Additional logs or error messages
+  expectedRemovalDate DateTime?
+}

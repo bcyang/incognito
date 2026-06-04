@@ -1,0 +1,40 @@
+{
+  "name": "incognito",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/src/index.js",
+  "bin": {
+    "incognito": "./dist/src/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "incognito": "tsx src/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "prisma": {
+    "seed": "ts-node prisma/seed.ts"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/commander": "^2.12.0",
+    "@types/node": "^25.7.0",
+    "@types/nodemailer": "^8.0.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "better-sqlite3": "^12.9.0",
+    "commander": "^14.0.3",
+    "dotenv": "^17.4.2",
+    "nodemailer": "^8.0.7",
+    "playwright": "^1.60.0",
+    "prisma": "^7.8.0"
+  }
+}
